@@ -6,6 +6,7 @@ import {
   FaLinkedin,
   FaFileDownload,
 } from "react-icons/fa";
+import { motion } from "framer-motion";
 import profileImage from "../assets/Profile.jpg";
 import Navbar from "./Navbar";
 import Resume from "../assets/Resume.pdf";
@@ -16,15 +17,25 @@ const Hero = () => {
       <Navbar />
       <section
         id="home"
-        className="w-full min-h-screen flex items-center justify-center bg-gradient-to-br from-orange-50 to-white px-4 sm:px-6 pt-32 pb-16"
+        className="w-full min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-950 via-purple-950 via-slate-950 to-black px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 pb-20 sm:pb-24 text-gray-100 overflow-hidden relative"
       >
         <div className="container mx-auto flex flex-col lg:flex-row items-center justify-between gap-10">
-          {/* Left Content */}
-          <div className="lg:w-1/2 text-center lg:text-left">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-6">
-              Hi, I'm{" "}
+          {/* ---- Left Text Section ---- */}
+          <motion.div
+            className="lg:w-1/2 text-center lg:text-left"
+            initial={{ opacity: 0, x: -100 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+          >
+            <motion.h1
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight"
+              initial={{ y: -40, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 1.2 }}
+            >
+              <span className="text-gray-200">Hi, I'm</span>{" "}
               <span
-                className="text-orange-500 border-r-4 border-orange-500 whitespace-nowrap overflow-hidden inline-block"
+                className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-orange-500 to-orange-600 border-r-4 border-orange-400 whitespace-nowrap overflow-hidden inline-block shadow-lg"
                 style={{
                   width: "17ch",
                   animation:
@@ -33,81 +44,152 @@ const Hero = () => {
               >
                 Dharaneesh Guhan T
               </span>
-            </h1>
+            </motion.h1>
 
-            <div className="w-20 h-1 bg-orange-500 rounded-full mx-auto lg:mx-0 mb-4"></div>
+            <motion.div
+              className="w-24 h-1.5 bg-gradient-to-r from-orange-500 to-orange-600 rounded-full mx-auto lg:mx-0 mb-6 shadow-lg shadow-orange-500/50"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 1 }}
+            ></motion.div>
 
-            <h2 className="text-2xl sm:text-3xl text-gray-600 mb-4">
+            <motion.h2
+              className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-300 mb-6 font-semibold"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5, duration: 1 }}
+            >
               Full Stack Developer{" "}
-              <span className="text-orange-500">|</span> ECE Student
-            </h2>
+              <span className="text-orange-400 font-bold mx-2">|</span> ECE Student
+            </motion.h2>
 
-            <p className="text-lg text-gray-600 mb-6">
-              I architect and build full-stack web applications with modern
-              technologies. Specializing in React, Spring Boot, and cloud
-              solutions that deliver exceptional user experiences and business
-              value.
-            </p>
+            <motion.p
+              className="text-base sm:text-lg md:text-xl text-gray-400 mb-8 leading-relaxed max-w-2xl"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.7, duration: 1 }}
+            >
+              I design and build modern, scalable web applications using React,
+              Spring Boot, and cloud-based architectures. I focus on performance,
+              clean code, and impactful user experiences.
+            </motion.p>
 
-            {/* Tech Stack Badges */}
-            <div className="flex flex-wrap justify-center lg:justify-start gap-2 mb-6">
+            <motion.div
+              className="flex flex-wrap justify-center lg:justify-start gap-2 mb-6"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.9, duration: 1 }}
+            >
               {["React.js", "Spring Boot", "MongoDB", "AWS"].map((tech) => (
-                <span
+                <motion.span
                   key={tech}
-                  className="bg-white border border-gray-300 px-3 py-1 rounded-full text-sm font-medium shadow-sm"
+                  whileHover={{ scale: 1.1, y: -2 }}
+                  className="bg-gray-800/80 backdrop-blur-sm border border-gray-700/50 px-4 py-2 rounded-full text-sm font-medium shadow-lg hover:bg-gray-700/80 hover:border-orange-500/50 hover:shadow-orange-500/20 transition-all duration-300"
                 >
                   {tech}
-                </span>
+                </motion.span>
               ))}
-            </div>
+            </motion.div>
 
-            {/* Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-6">
-              <a
+            <motion.div
+              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-6"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.1, duration: 1 }}
+            >
+              <motion.a
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 href="#projects"
-                className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-3 rounded-lg text-lg font-semibold flex items-center gap-2 transition-transform hover:scale-105 shadow-md"
+                className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-6 py-3.5 rounded-xl text-base sm:text-lg font-semibold flex items-center gap-2 shadow-xl shadow-orange-500/30 hover:shadow-orange-500/50 transition-all duration-300"
               >
                 <FaCode />
                 View Projects
-              </a>
+              </motion.a>
 
-              <a
+              <motion.a
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 href="#contact"
-                className="border-2 border-orange-500 text-orange-500 hover:bg-orange-100 px-5 py-3 rounded-lg text-lg font-semibold flex items-center gap-2 transition-transform hover:scale-105"
+                className="border-2 border-orange-500/80 text-orange-400 hover:bg-orange-500/10 hover:border-orange-400 px-6 py-3.5 rounded-xl text-base sm:text-lg font-semibold flex items-center gap-2 backdrop-blur-sm transition-all duration-300 hover:shadow-lg hover:shadow-orange-500/20"
               >
                 <FaEnvelope />
                 Contact Me
-              </a>
+              </motion.a>
 
-              <a
+              <motion.a
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 href={Resume}
                 download="DharaneeshGuhan_Resume.pdf"
-                className="bg-gray-800 hover:bg-gray-900 text-white px-5 py-3 rounded-lg text-lg font-semibold flex items-center gap-2 transition-transform hover:scale-105"
+                className="bg-gray-800/80 backdrop-blur-sm hover:bg-gray-700/80 text-white px-6 py-3.5 rounded-xl text-base sm:text-lg font-semibold flex items-center gap-2 border border-gray-700/50 hover:border-gray-600 transition-all duration-300 shadow-lg hover:shadow-xl"
               >
                 <FaFileDownload />
                 Resume
-              </a>
-            </div>
-          </div>
+              </motion.a>
+            </motion.div>
 
-          {/* Right Content (Profile Image) */}
-          <div className="lg:w-1/2 flex justify-center">
-            <div className="relative w-[300px] max-w-[90%]">
-              <div className="bg-orange-100 rounded-3xl rotate-3 w-full h-full absolute top-4 left-4 -z-10"></div>
+            {/* Social Icons */}
+            <motion.div
+              className="flex justify-center lg:justify-start gap-4 mt-6 text-2xl"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.3, duration: 1 }}
+            >
+              <motion.a
+                whileHover={{ scale: 1.2, y: -3 }}
+                href="https://github.com"
+                className="p-3 rounded-xl bg-gray-800/50 backdrop-blur-sm text-gray-400 hover:text-white hover:bg-gray-700/50 border border-gray-700/50 hover:border-gray-600 transition-all duration-300 shadow-lg hover:shadow-xl"
+              >
+                <FaGithub />
+              </motion.a>
+              <motion.a
+                whileHover={{ scale: 1.2, y: -3 }}
+                href="https://linkedin.com"
+                className="p-3 rounded-xl bg-gray-800/50 backdrop-blur-sm text-gray-400 hover:text-blue-400 hover:bg-gray-700/50 border border-gray-700/50 hover:border-blue-500/50 transition-all duration-300 shadow-lg hover:shadow-xl"
+              >
+                <FaLinkedin />
+              </motion.a>
+            </motion.div>
+          </motion.div>
+
+          {/* ---- Right Profile Section ---- */}
+          <motion.div
+            className="lg:w-1/2 flex justify-center relative"
+            initial={{ opacity: 0, x: 100 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1 }}
+          >
+            <motion.div
+              className="relative w-[300px] max-w-[90%]"
+              whileHover={{ scale: 1.05, rotate: 1 }}
+              transition={{ type: "spring", stiffness: 150 }}
+            >
+              <motion.div
+                className="bg-orange-500/20 rounded-3xl rotate-3 w-full h-full absolute top-4 left-4 -z-10 blur-sm"
+                animate={{ y: [0, -10, 0] }}
+                transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+              ></motion.div>
+
               <img
                 src={profileImage}
                 alt="Profile of Dharaneesh Guhan"
-                className="rounded-2xl border-4 border-white shadow-xl w-full object-cover"
+                className="rounded-2xl border-4 border-gray-800/80 shadow-2xl shadow-black/50 w-full object-cover"
               />
-              <div className="absolute bottom-0 right-0 translate-x-1/4 translate-y-1/4 bg-white border rounded-xl p-3 shadow-md text-center">
-                <p className="text-orange-500 font-bold text-lg">5+</p>
-                <p className="text-sm text-gray-600">Projects Completed</p>
-              </div>
-            </div>
-          </div>
+
+              <motion.div
+                className="absolute bottom-0 right-0 translate-x-1/4 translate-y-1/4 bg-gray-900/95 backdrop-blur-md border border-orange-500/30 rounded-xl p-4 shadow-xl shadow-orange-500/20 text-center"
+                animate={{ y: [0, -5, 0] }}
+                transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+              >
+                <p className="text-orange-400 font-bold text-xl">5+</p>
+                <p className="text-xs sm:text-sm text-gray-400">Projects Completed</p>
+              </motion.div>
+            </motion.div>
+          </motion.div>
         </div>
 
-        {/* Typing Animation */}
+        {/* ---- Typing Animation ---- */}
         <style>{`
           @keyframes typing {
             from { width: 0 }

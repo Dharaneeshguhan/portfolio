@@ -1,0 +1,325 @@
+:root {
+  --surface-900: #030712;
+  --surface-800: #0b1120;
+  --surface-700: #111827;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --accent-orange: #f97316;
+  --accent-cyan: #22d3ee;
+  --accent-indigo: #6366f1;
+  --accent-purple: #a855f7;
+}
+
+/* Enhanced section backgrounds with animated gradients */
+section:not(#home) {
+  position: relative;
+  overflow: hidden;
+}
+
+section:not(#home)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 500px at 8% -10%, rgba(99, 102, 241, 0.2), transparent 62%),
+    radial-gradient(900px 420px at 95% 8%, rgba(34, 211, 238, 0.18), transparent 60%),
+    radial-gradient(800px 400px at 50% 50%, rgba(168, 85, 247, 0.1), transparent 70%);
+  animation: gradientShift 15s ease infinite;
+  z-index: 0;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+/* Enhanced card styling with glassmorphism */
+#skills > .grid > div,
+#projects .grid > div,
+#experience .max-w-6xl > div,
+#education .max-w-6xl > div,
+#contact form,
+#certificates .max-w-7xl {
+  position: relative;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 
+    0 20px 45px rgba(15, 23, 42, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 1px 0 rgba(255, 255, 255, 0.1) inset;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+}
+
+#skills > .grid > div::before,
+#projects .grid > div::before,
+#experience .max-w-6xl > div::before,
+#education .max-w-6xl > div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(168, 85, 247, 0.2), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+#skills > .grid > div:hover::before,
+#projects .grid > div:hover::before,
+#experience .max-w-6xl > div:hover::before,
+#education .max-w-6xl > div:hover::before {
+  opacity: 1;
+}
+
+footer {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+/* Enhanced hover effects */
+#skills > .grid > div:hover,
+#projects .grid > div:hover,
+#experience .max-w-6xl > div:hover,
+#education .max-w-6xl > div:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 
+    0 30px 60px rgba(15, 23, 42, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+    0 0 40px rgba(99, 102, 241, 0.2);
+}
+
+#certificates tbody tr:hover {
+  transform: translateX(4px);
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.1), transparent);
+}
+
+/* Enhanced typography with better shadows */
+#skills h2,
+#projects h2,
+#experience h2,
+#education h2,
+#certificates h2,
+#contact h2 {
+  letter-spacing: -0.03em;
+  text-shadow: 
+    0 10px 24px rgba(249, 115, 22, 0.25),
+    0 0 40px rgba(249, 115, 22, 0.15),
+    0 1px 2px rgba(0, 0, 0, 0.5);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+#skills p,
+#projects p,
+#experience p,
+#education p,
+#certificates p,
+#contact p,
+footer p {
+  color: var(--text-secondary);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Enhanced button shine effect */
+#projects a[href^="https://"],
+#certificates a[target="_blank"],
+#contact button[type="submit"] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#projects a[href^="https://"]::after,
+#certificates a[target="_blank"]::after,
+#contact button[type="submit"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 120%;
+  height: 100%;
+  background: linear-gradient(110deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.3) 45%,
+    rgba(255, 255, 255, 0.3) 55%,
+    transparent 100%);
+  transition: left 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+#projects a[href^="https://"]:hover::after,
+#certificates a[target="_blank"]:hover::after,
+#contact button[type="submit"]:hover::after {
+  left: 110%;
+}
+
+/* Enhanced form inputs */
+#contact input,
+#contact textarea {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.8), rgba(2, 6, 23, 0.9));
+  border-color: rgba(100, 116, 139, 0.5);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+#contact input:hover,
+#contact textarea:hover {
+  border-color: rgba(148, 163, 184, 0.7);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(249, 115, 22, 0.1);
+}
+
+#contact input:focus,
+#contact textarea:focus {
+  box-shadow: 
+    0 0 0 3px rgba(249, 115, 22, 0.25),
+    0 0 30px rgba(249, 115, 22, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-color: rgba(249, 115, 22, 0.6);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.95));
+}
+
+/* Enhanced table styling */
+#certificates thead th {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.95), rgba(168, 85, 247, 0.95), rgba(139, 92, 246, 0.95));
+}
+
+#certificates tbody tr {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+#certificates tbody tr::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, rgba(249, 115, 22, 0.8), rgba(168, 85, 247, 0.8));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#certificates tbody tr:hover::before {
+  opacity: 1;
+}
+
+/* Enhanced navbar (excluding hero) */
+nav {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+}
+
+nav a {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+nav a::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.8), transparent);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(-50%);
+}
+
+nav a:hover::before {
+  width: 80%;
+}
+
+/* Enhanced skill cards */
+#skills .flex.flex-col.items-center {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+#skills .flex.flex-col.items-center::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.4), rgba(168, 85, 247, 0.4));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+#skills .flex.flex-col.items-center:hover::after {
+  opacity: 1;
+}
+
+/* Smooth scroll behavior enhancement */
+html {
+  scroll-padding-top: 80px;
+}
+
+/* Enhanced responsive design */
+@media (max-width: 768px) {
+  #skills > .grid > div,
+  #projects .grid > div,
+  #experience .max-w-6xl > div,
+  #education .max-w-6xl > div {
+    box-shadow: 
+      0 14px 28px rgba(15, 23, 42, 0.45),
+      0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  }
+  
+  section:not(#home)::before {
+    background:
+      radial-gradient(600px 300px at 8% -10%, rgba(99, 102, 241, 0.15), transparent 70%),
+      radial-gradient(500px 250px at 95% 8%, rgba(34, 211, 238, 0.12), transparent 70%);
+  }
+}
+
+/* Loading animation for images */
+img {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+img[alt]:not([alt=""]) {
+  will-change: transform;
+}
+
+/* Enhanced focus states for accessibility */
+*:focus-visible {
+  outline: 2px solid rgba(249, 115, 22, 0.8);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Smooth transitions for all interactive elements */
+a, button, input, textarea {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
