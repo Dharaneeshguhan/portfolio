@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 const Certificates = () => {
   const certificates = [
     {
@@ -41,55 +43,139 @@ const Certificates = () => {
   return (
     <section
       id="certificates"
-      className="w-full min-h-screen bg-gradient-to-b from-[#0a0a0a] via-[#111827] to-[#0f172a] text-gray-300 py-24 px-4 sm:px-6 md:px-10 lg:px-12 relative"
+      className="w-full py-24 px-4 sm:px-6 md:px-10 lg:px-12 relative"
     >
       {/* Title */}
-      <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-center mb-6 text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-pink-500 to-purple-600 drop-shadow-[0_0_20px_rgba(255,140,0,0.5)]">
+      <h2 className="text-5xl font-extrabold text-center mb-4 text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-white">
         Certifications
       </h2>
-      <p className="text-gray-400 mb-16 text-center max-w-2xl mx-auto text-lg">
+      <p className="text-gray-400 text-lg text-center max-w-2xl mx-auto mb-16">
         Professional certifications and achievements
       </p>
 
-      {/* Table Container */}
-      <div className="max-w-7xl mx-auto rounded-2xl overflow-hidden shadow-2xl shadow-indigo-500/20 border border-indigo-500/20 backdrop-blur-md bg-gradient-to-br from-slate-900/60 via-indigo-950/40 to-slate-950/80">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead className="bg-gradient-to-r from-orange-600/90 via-pink-600/90 to-purple-700/90 text-white">
-              <tr>
-                <th className="py-5 px-4 sm:px-6 font-semibold text-base sm:text-lg">Certificate Name</th>
-                <th className="py-5 px-4 sm:px-6 font-semibold text-base sm:text-lg">Institution</th>
-                <th className="py-5 px-4 sm:px-6 font-semibold text-base sm:text-lg">Date</th>
-                <th className="py-5 px-4 sm:px-6 font-semibold text-center text-base sm:text-lg">Link</th>
-              </tr>
-            </thead>
-            <tbody>
-              {certificates.map((cert, index) => (
-                <tr
-                  key={index}
-                  className="group bg-gray-950/40 hover:bg-gray-900/80 transition-all duration-300 border-b border-gray-800/50 hover:border-orange-500/30 hover:shadow-lg hover:shadow-orange-500/10"
-                >
-                  <td className="py-5 px-4 sm:px-6 font-medium text-gray-200 group-hover:text-orange-300 transition-colors text-sm sm:text-base">
-                    {cert.name}
-                  </td>
-                  <td className="py-5 px-4 sm:px-6 text-gray-400 group-hover:text-gray-300 transition-colors text-sm sm:text-base">{cert.institution}</td>
-                  <td className="py-5 px-4 sm:px-6 text-gray-400 group-hover:text-gray-300 transition-colors text-sm sm:text-base">{cert.date}</td>
-                  <td className="py-5 px-4 sm:px-6 text-center">
-                    <a
+      {/* Certificate Cards - Desktop Grid */}
+      <div className="hidden md:grid grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        {certificates.map((cert, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            whileHover={{ 
+              translateY: -8,
+              transition: { duration: 0.3, ease: "easeOut" }
+            }}
+            transition={{ 
+              duration: 0.5, 
+              delay: index * 0.1,
+              ease: "easeOut"
+            }}
+            viewport={{ once: true }}
+            className="bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:border-orange-400/40 hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[300px]"
+          >
+            {/* Content Area */}
+            <div>
+              {/* Certificate Name */}
+              <h3 className="text-xl font-bold text-white line-clamp-2 leading-tight">
+                {cert.name}
+              </h3>
+              
+              {/* Institution */}
+              <p className="text-sm text-gray-400 mt-2">
+                {cert.institution}
+              </p>
+              
+              {/* Date Badge */}
+              <div className="inline-block px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-semibold mt-3">
+                {cert.date}
+              </div>
+            </div>
+            
+            {/* View Certificate Button */}
+            <motion.a
+              href={cert.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="mt-6 w-full rounded-lg bg-orange-500 hover:bg-orange-600 text-white font-medium py-2.5 transition-all duration-300 text-center"
+            >
+              View Certificate
+            </motion.a>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Certificate Cards - Mobile Horizontal Scroll */}
+      <div className="md:hidden overflow-x-auto scrollbar-hide">
+        <div className="flex gap-4 snap-x snap-mandatory py-4">
+          {[0, 2, 4].map((startIndex) => (
+            <div key={startIndex} className="flex-shrink-0 snap-start w-[85%]">
+              <div className="flex flex-col gap-4">
+                {certificates.slice(startIndex, startIndex + 2).map((cert, cardIndex) => (
+                  <motion.div
+                    key={`${startIndex}-${cardIndex}`}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    whileHover={{ 
+                      translateY: -8,
+                      transition: { duration: 0.3, ease: "easeOut" }
+                    }}
+                    transition={{ 
+                      duration: 0.5, 
+                      delay: (startIndex + cardIndex) * 0.1,
+                      ease: "easeOut"
+                    }}
+                    viewport={{ once: true }}
+                    className="bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:border-orange-400/40 hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[300px]"
+                  >
+                    {/* Content Area */}
+                    <div>
+                      {/* Certificate Name */}
+                      <h3 className="text-xl font-bold text-white line-clamp-2 leading-tight">
+                        {cert.name}
+                      </h3>
+                      
+                      {/* Institution */}
+                      <p className="text-sm text-gray-400 mt-2">
+                        {cert.institution}
+                      </p>
+                      
+                      {/* Date Badge */}
+                      <div className="inline-block px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-semibold mt-3">
+                        {cert.date}
+                      </div>
+                    </div>
+                    
+                    {/* View Certificate Button */}
+                    <motion.a
                       href={cert.link}
-                      className="inline-block px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-purple-600 text-white font-semibold text-xs sm:text-sm transition-all duration-300 hover:from-orange-400 hover:to-purple-500 hover:scale-105 hover:shadow-lg hover:shadow-orange-500/40"
                       target="_blank"
                       rel="noopener noreferrer"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="mt-6 w-full rounded-lg bg-orange-500 hover:bg-orange-600 text-white font-medium py-2.5 transition-all duration-300 text-center"
                     >
                       View Certificate
-                    </a>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                    </motion.a>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
+
+      {/* Hide scrollbar styles */}
+      <style jsx>{`
+        .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+        }
+      `}</style>
+
     </section>
   );
 };

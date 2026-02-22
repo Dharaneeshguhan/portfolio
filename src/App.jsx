@@ -11,7 +11,10 @@ import Skills from "./Components/Skills";
 
 function App() {
   return (
-    <>
+    <div className="min-h-screen relative">
+      <div className="glow-primary"></div>
+      <div className="glow-secondary"></div>
+      <div className="glow-tertiary"></div>
       <Navbar />
       <Hero />
       <Skills />
@@ -21,7 +24,7 @@ function App() {
       <Certifications />
       <Contact />
       <Footer />
-    </>
+    </div>
   );
 }
 

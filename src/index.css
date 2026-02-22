@@ -2,9 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Global smooth scrolling */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+}
+
+/* Section spacing fix */
+section {
+  scroll-margin-top: 90px;
 }
 
 body {
@@ -14,8 +20,117 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  background: #000;
+  overflow-x: hidden;
+  /* Premium Apple-style gradient background */
+  background: linear-gradient(135deg, #050505 0%, #0b1120 35%, #0f172a 70%, #050505 100%);
+  background-attachment: fixed;
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
   color: #f8fafc;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Premium gradient animation */
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Apple-style floating glow circles */
+.glow-primary {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, rgba(249, 115, 22, 0.08) 30%, transparent 70%);
+  filter: blur(80px);
+  animation: floatGlow1 25s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.glow-secondary {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, rgba(168, 85, 247, 0.06) 30%, transparent 70%);
+  filter: blur(70px);
+  animation: floatGlow2 30s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.glow-tertiary {
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.08) 0%, rgba(34, 211, 238, 0.04) 30%, transparent 70%);
+  filter: blur(60px);
+  animation: floatGlow3 35s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Floating glow animations */
+@keyframes floatGlow1 {
+  0%, 100% {
+    top: 10%;
+    left: 10%;
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    top: 60%;
+    left: 80%;
+    transform: translate(30px, -20px) scale(1.1);
+  }
+  66% {
+    top: 80%;
+    left: 20%;
+    transform: translate(-20px, 30px) scale(0.9);
+  }
+}
+
+@keyframes floatGlow2 {
+  0%, 100% {
+    top: 70%;
+    right: 10%;
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    top: 20%;
+    right: 70%;
+    transform: translate(-30px, 20px) scale(1.2);
+  }
+  66% {
+    top: 50%;
+    right: 30%;
+    transform: translate(20px, -30px) scale(0.8);
+  }
+}
+
+@keyframes floatGlow3 {
+  0%, 100% {
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  33% {
+    top: 30%;
+    left: 30%;
+    transform: translate(-30%, -30%) scale(1.15);
+  }
+  66% {
+    top: 60%;
+    left: 70%;
+    transform: translate(-70%, -60%) scale(0.85);
+  }
 }
 
 /* Enhanced custom scrollbar */

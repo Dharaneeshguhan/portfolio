@@ -37,14 +37,14 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="w-full bg-gradient-to-b from-[#0a0a0a] via-[#111827] to-[#0f172a] py-24 px-4 sm:px-6 lg:px-8 text-center relative">
+    <section id="skills" className="w-full py-16 px-4 sm:px-6 lg:px-8 text-center relative">
       <motion.h2
         variants={fadeInUp}
         initial="hidden"
         whileInView="visible"
         transition={{ duration: 0.7 }}
         viewport={{ once: true }}
-        className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-orange-500 to-orange-600 mb-4"
+        className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-orange-500 to-orange-600 mb-4"
       >
         Skills
       </motion.h2>
@@ -54,12 +54,12 @@ const Skills = () => {
         whileInView="visible"
         transition={{ duration: 0.7, delay: 0.2 }}
         viewport={{ once: true }}
-        className="text-gray-400 mb-16 text-lg max-w-2xl mx-auto"
+        className="text-gray-400 mb-12 text-base max-w-2xl mx-auto"
       >
         Technologies and tools I work with
       </motion.p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
         {skillCategories.map((category, index) => (
           <motion.div
             key={index}
@@ -68,16 +68,16 @@ const Skills = () => {
             whileInView="visible"
             transition={{ delay: index * 0.2, duration: 0.6 }}
             viewport={{ once: true }}
-            className="bg-slate-900/40 backdrop-blur-md p-8 rounded-2xl shadow-xl border border-indigo-500/20 hover:border-indigo-400/50 hover:shadow-2xl hover:shadow-indigo-500/30 transition-all duration-500 bg-gradient-to-br from-indigo-950/30 via-slate-900/40 to-slate-950/50"
+            className="bg-slate-900/40 backdrop-blur-md p-6 rounded-2xl shadow-xl border border-indigo-500/20 hover:border-indigo-400/50 hover:shadow-2xl hover:shadow-indigo-500/30 transition-all duration-500 bg-gradient-to-br from-indigo-950/30 via-slate-900/40 to-slate-950/50"
           >
-            <h3 className="text-2xl font-bold text-white mb-8 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">{category.title}</h3>
+            <h3 className="text-xl font-bold text-white mb-6 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">{category.title}</h3>
             <div className="flex flex-wrap gap-4 justify-center">
               {category.skills.map((skill, idx) => (
                 <motion.div
                   key={idx}
                   whileHover={{ scale: 1.1, y: -6 }}
                   transition={{ type: "spring", stiffness: 200 }}
-                  className="flex flex-col items-center gap-3 bg-gray-900/80 backdrop-blur-sm rounded-xl p-5 shadow-lg hover:shadow-xl hover:shadow-orange-500/40 border border-gray-800/50 hover:border-orange-500/60 transition-all duration-300 min-w-[120px] hover:bg-gray-800/90"
+                  className="flex flex-col items-center gap-3 bg-gray-900/80 backdrop-blur-sm rounded-xl p-4 shadow-lg hover:shadow-xl hover:shadow-orange-500/40 border border-gray-800/50 hover:border-orange-500/60 transition-all duration-300 min-w-[120px] hover:bg-gray-800/90"
                 >
                   <img src={skill.img} alt={skill.name} className="w-12 h-12 object-contain" />
                   <span className="text-base font-semibold text-gray-200">{skill.name}</span>

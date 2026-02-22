@@ -17,27 +17,28 @@ const Hero = () => {
       <Navbar />
       <section
         id="home"
-        className="w-full min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-950 via-purple-950 via-slate-950 to-black px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 pb-20 sm:pb-24 text-gray-100 overflow-hidden relative"
+        className="w-full min-h-screen flex items-center justify-center pt-20 sm:pt-24 lg:pt-16 pb-10 md:pb-14 px-4 sm:px-6 lg:px-8 text-gray-100 overflow-hidden relative"
       >
         <div className="container mx-auto flex flex-col lg:flex-row items-center justify-between gap-10">
           {/* ---- Left Text Section ---- */}
           <motion.div
-            className="lg:w-1/2 text-center lg:text-left"
+            className="lg:w-1/2 w-full text-center lg:text-left"
             initial={{ opacity: 0, x: -100 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
           >
             <motion.h1
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight"
+              className="flex flex-col sm:flex-row items-center sm:items-baseline justify-center lg:justify-start gap-1 sm:gap-3 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight text-center sm:text-left"
               initial={{ y: -40, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 1.2 }}
             >
-              <span className="text-gray-200">Hi, I'm</span>{" "}
+              <span className="text-gray-200 block sm:inline">Hi, I'm</span>{" "}
               <span
-                className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-orange-500 to-orange-600 border-r-4 border-orange-400 whitespace-nowrap overflow-hidden inline-block shadow-lg"
+                className="inline-block text-center sm:text-left align-middle leading-tight text-4xl sm:text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-orange-500 to-orange-600 border-r-4 border-orange-400 whitespace-nowrap shadow-lg"
                 style={{
                   width: "17ch",
+                  maxWidth: "100%",
                   animation:
                     "typing 2.5s steps(17), blink 0.75s step-end infinite",
                 }}
@@ -54,7 +55,7 @@ const Hero = () => {
             ></motion.div>
 
             <motion.h2
-              className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-300 mb-6 font-semibold"
+              className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-300 mb-6 font-semibold"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 1 }}
@@ -64,7 +65,7 @@ const Hero = () => {
             </motion.h2>
 
             <motion.p
-              className="text-base sm:text-lg md:text-xl text-gray-400 mb-8 leading-relaxed max-w-2xl"
+              className="text-sm sm:text-base md:text-lg text-gray-400 mb-8 leading-relaxed max-w-2xl"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.7, duration: 1 }}
@@ -80,7 +81,7 @@ const Hero = () => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.9, duration: 1 }}
             >
-              {["React.js", "Spring Boot", "MongoDB", "AWS"].map((tech) => (
+              {["React.js", "Spring Boot", "MongoDB", "AWS", "Docker"].map((tech) => (
                 <motion.span
                   key={tech}
                   whileHover={{ scale: 1.1, y: -2 }}
@@ -101,7 +102,7 @@ const Hero = () => {
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 href="#projects"
-                className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-6 py-3.5 rounded-xl text-base sm:text-lg font-semibold flex items-center gap-2 shadow-xl shadow-orange-500/30 hover:shadow-orange-500/50 transition-all duration-300"
+                className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-5 py-3 rounded-xl text-sm sm:text-base font-semibold flex items-center gap-2 shadow-xl shadow-orange-500/30 hover:shadow-orange-500/50 transition-all duration-300"
               >
                 <FaCode />
                 View Projects
@@ -111,7 +112,7 @@ const Hero = () => {
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 href="#contact"
-                className="border-2 border-orange-500/80 text-orange-400 hover:bg-orange-500/10 hover:border-orange-400 px-6 py-3.5 rounded-xl text-base sm:text-lg font-semibold flex items-center gap-2 backdrop-blur-sm transition-all duration-300 hover:shadow-lg hover:shadow-orange-500/20"
+                className="border-2 border-orange-500/80 text-orange-400 hover:bg-orange-500/10 hover:border-orange-400 px-5 py-3 rounded-xl text-sm sm:text-base font-semibold flex items-center gap-2 backdrop-blur-sm transition-all duration-300 hover:shadow-lg hover:shadow-orange-500/20"
               >
                 <FaEnvelope />
                 Contact Me
@@ -122,7 +123,7 @@ const Hero = () => {
                 whileTap={{ scale: 0.98 }}
                 href={Resume}
                 download="DharaneeshGuhan_Resume.pdf"
-                className="bg-gray-800/80 backdrop-blur-sm hover:bg-gray-700/80 text-white px-6 py-3.5 rounded-xl text-base sm:text-lg font-semibold flex items-center gap-2 border border-gray-700/50 hover:border-gray-600 transition-all duration-300 shadow-lg hover:shadow-xl"
+                className="bg-gray-800/80 backdrop-blur-sm hover:bg-gray-700/80 text-white px-5 py-3 rounded-xl text-sm sm:text-base font-semibold flex items-center gap-2 border border-gray-700/50 hover:border-gray-600 transition-all duration-300 shadow-lg hover:shadow-xl"
               >
                 <FaFileDownload />
                 Resume
@@ -188,6 +189,9 @@ const Hero = () => {
             </motion.div>
           </motion.div>
         </div>
+
+        {/* Premium transition divider */}
+        <div className="h-20 bg-gradient-to-b from-transparent to-[#0b1220]"></div>
 
         {/* ---- Typing Animation ---- */}
         <style>{`

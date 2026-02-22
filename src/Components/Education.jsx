@@ -28,13 +28,12 @@ const Education = () => {
   return (
     <section
       id="education"
-      className="w-full bg-gradient-to-b from-[#0a0a0a] via-[#111827] to-[#0f172a]
-                 py-24 px-4 sm:px-6 md:px-10 lg:px-12 flex flex-col items-center text-gray-200 relative"
+      className="w-full py-16 px-4 sm:px-6 md:px-10 lg:px-12 flex flex-col items-center text-gray-200 relative"
     >
       {/* 🔥 Animated Heading */}
       <motion.h2
-        className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text 
-                   bg-gradient-to-r from-orange-400 via-orange-500 to-purple-500 mb-6 text-center"
+        className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text 
+                   bg-gradient-to-r from-orange-400 via-orange-500 to-purple-500 mb-4 text-center"
         initial={{ opacity: 0, y: -50 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
@@ -47,18 +46,18 @@ const Education = () => {
         whileInView={{ opacity: 1 }}
         transition={{ delay: 0.3, duration: 0.6 }}
         viewport={{ once: true }}
-        className="text-gray-400 mb-16 text-center max-w-2xl text-lg"
+        className="text-gray-400 mb-12 text-center max-w-2xl text-base"
       >
         My academic journey and achievements
       </motion.p>
 
-      <div className="max-w-6xl w-full flex flex-col gap-8">
+      <div className="max-w-6xl w-full flex flex-col gap-4">
         {educationDetails.map((edu, index) => (
           <motion.div
             key={index}
             className="flex flex-col md:flex-row items-start 
                        bg-gradient-to-br from-slate-900/60 via-indigo-950/30 to-slate-950/50 backdrop-blur-md border border-slate-700/50 
-                       p-8 rounded-2xl shadow-xl hover:shadow-2xl hover:shadow-indigo-500/30 
+                       p-6 rounded-2xl shadow-xl transition-all duration-500 hover:shadow-2xl hover:shadow-indigo-500/30 
                        transition-all duration-500 hover:border-indigo-400/60"
             whileHover={{
               scale: 1.02,

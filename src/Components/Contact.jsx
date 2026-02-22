@@ -43,23 +43,23 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="w-full bg-gradient-to-b from-[#0a0a0a] via-[#111827] to-[#0f172a] text-gray-100 py-24 px-4 sm:px-6 lg:px-8 flex flex-col items-center relative"
+      className="w-full py-16 md:py-20 px-4 sm:px-6 md:px-8 lg:px-8 flex flex-col items-center relative"
     >
-      <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-orange-500 to-orange-600">
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mb-4 text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-pink-500 to-purple-600 drop-shadow-[0_0_20px_rgba(255,140,0,0.5)]">
         Get In Touch 💬
       </h2>
 
-      <p className="text-gray-400 text-center max-w-2xl mb-12 text-lg">
+      <p className="text-gray-400 text-center max-w-2xl mb-8 text-sm sm:text-base md:text-lg">
         Whether you have a question, collaboration idea, or just want to say hi — 
         I'd love to hear from you.
       </p>
 
-      <div className="flex space-x-6 mb-12">
+      <div className="flex space-x-4 sm:space-x-6 mb-8">
         <a
           href="https://www.linkedin.com/in/dharaneeshguhan-t-a36140284"
           target="_blank"
           rel="noopener noreferrer"
-          className="p-4 rounded-xl bg-gray-800/50 backdrop-blur-sm text-gray-300 hover:text-orange-400 text-3xl transition-all duration-300 hover:scale-125 hover:bg-gray-700/60 border border-gray-700/50 hover:border-orange-500/60 shadow-lg hover:shadow-xl hover:shadow-orange-500/30 hover:shadow-2xl"
+          className="p-3 sm:p-4 rounded-xl bg-gray-800/50 backdrop-blur-sm text-gray-300 hover:text-orange-400 text-2xl sm:text-3xl transition-all duration-300 hover:scale-125 hover:bg-gray-700/60 border border-gray-700/50 hover:border-orange-500/60 shadow-lg hover:shadow-xl hover:shadow-orange-500/30 hover:shadow-2xl"
         >
           <FaLinkedin />
         </a>
@@ -67,7 +67,7 @@ const Contact = () => {
           href="https://github.com/Dharaneeshguhan/"
           target="_blank"
           rel="noopener noreferrer"
-          className="p-4 rounded-xl bg-gray-800/50 backdrop-blur-sm text-gray-300 hover:text-orange-400 text-3xl transition-all duration-300 hover:scale-125 hover:bg-gray-700/60 border border-gray-700/50 hover:border-orange-500/60 shadow-lg hover:shadow-xl hover:shadow-orange-500/30 hover:shadow-2xl"
+          className="p-3 sm:p-4 rounded-xl bg-gray-800/50 backdrop-blur-sm text-gray-300 hover:text-orange-400 text-2xl sm:text-3xl transition-all duration-300 hover:scale-125 hover:bg-gray-700/60 border border-gray-700/50 hover:border-orange-500/60 shadow-lg hover:shadow-xl hover:shadow-orange-500/30 hover:shadow-2xl"
         >
           <FaGithub />
         </a>
@@ -76,7 +76,7 @@ const Contact = () => {
       <form
         ref={form}
         onSubmit={sendEmail}
-        className="bg-gradient-to-br from-indigo-950/40 via-purple-950/30 to-slate-900/50 backdrop-blur-xl border border-indigo-500/30 p-8 sm:p-10 rounded-2xl w-full max-w-lg shadow-2xl shadow-indigo-500/20"
+        className="bg-gradient-to-br from-indigo-950/40 via-purple-950/30 to-slate-900/50 backdrop-blur-xl border border-indigo-500/30 p-6 sm:p-8 rounded-2xl w-full max-w-xl md:max-w-2xl shadow-[0_10px_40px_rgba(0,0,0,0.35)] shadow-indigo-500/20"
       >
         <label className="block mb-3 text-sm font-semibold text-gray-300">Message Title</label>
         <input
@@ -84,7 +84,7 @@ const Contact = () => {
           name="title"
           placeholder="Enter your subject..."
           required
-          className="w-full p-4 rounded-xl bg-gray-800/80 border border-gray-700/50 text-gray-200 placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-orange-500/50 outline-none mb-6 transition-all duration-300 hover:border-gray-600"
+          className="w-full p-3 md:p-4 rounded-xl bg-gray-800/80 border border-gray-700/50 text-gray-200 placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-orange-500/50 outline-none mb-4 transition-all duration-300 hover:border-gray-600"
         />
 
         <label className="block mb-3 text-sm font-semibold text-gray-300">Your Name</label>
@@ -93,7 +93,7 @@ const Contact = () => {
           name="name"
           placeholder="Enter your name..."
           required
-          className="w-full p-4 rounded-xl bg-gray-800/80 border border-gray-700/50 text-gray-200 placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-orange-500/50 outline-none mb-6 transition-all duration-300 hover:border-gray-600"
+          className="w-full p-3 md:p-4 rounded-xl bg-gray-800/80 border border-gray-700/50 text-gray-200 placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-orange-500/50 outline-none mb-4 transition-all duration-300 hover:border-gray-600"
         />
 
         <label className="block mb-3 text-sm font-semibold text-gray-300">Your Email</label>
@@ -102,7 +102,7 @@ const Contact = () => {
           name="email"
           placeholder="Enter your email..."
           required
-          className="w-full p-4 rounded-xl bg-gray-800/80 border border-gray-700/50 text-gray-200 placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-orange-500/50 outline-none mb-6 transition-all duration-300 hover:border-gray-600"
+          className="w-full p-3 md:p-4 rounded-xl bg-gray-800/80 border border-gray-700/50 text-gray-200 placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-orange-500/50 outline-none mb-4 transition-all duration-300 hover:border-gray-600"
         />
 
         <label className="block mb-3 text-sm font-semibold text-gray-300">Your Message</label>
@@ -111,13 +111,13 @@ const Contact = () => {
           rows="5"
           placeholder="Write your message..."
           required
-          className="w-full p-4 rounded-xl bg-gray-800/80 border border-gray-700/50 text-gray-200 placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-orange-500/50 outline-none mb-6 transition-all duration-300 hover:border-gray-600 resize-none"
+          className="w-full p-3 md:p-4 rounded-xl bg-gray-800/80 border border-gray-700/50 text-gray-200 placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-orange-500/50 outline-none mb-4 transition-all duration-300 hover:border-gray-600 resize-none"
         ></textarea>
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className={`w-full py-4 bg-gradient-to-r from-orange-500 to-purple-600 text-white font-bold rounded-xl hover:from-orange-600 hover:to-purple-700 transition-all duration-300 shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/50 hover:scale-[1.02] active:scale-[0.98] ${
+          className={`w-full py-3 bg-gradient-to-r from-orange-500 to-purple-600 text-white font-bold rounded-xl hover:from-orange-600 hover:to-purple-700 transition-all duration-300 shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/50 hover:scale-[1.02] active:scale-[0.98] ${
             isSubmitting ? "opacity-70 cursor-not-allowed" : ""
           }`}
         >
@@ -135,8 +135,8 @@ const Contact = () => {
         )}
       </form>
 
-      <div className="mt-16 text-gray-400 text-center max-w-2xl">
-        <p className="text-lg leading-relaxed">
+      <div className="mt-12 text-gray-400 text-center max-w-2xl">
+        <p className="text-sm sm:text-base md:text-lg leading-relaxed">
           Thank you for visiting my portfolio. Feel free to reach out if you
           have opportunities or collaborations in mind!
         </p>
